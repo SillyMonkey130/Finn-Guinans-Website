@@ -2,6 +2,8 @@ body{
     margin: 0;
     box-sizing: border-box;
     background-color: hsl(275, 100%, 95%);
+    -webkit-user-select: none;
+    user-select: none;
 }
 h1{
     margin: 20px;
@@ -33,42 +35,79 @@ h1{
 #winBox{
     position: fixed;
     z-index: 10;
-    top: 25%;
-    left: 25%;
-    width: 50vw;
-    height: 50vh;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-sizing: border-box;
+    width: clamp(280px, 40vw, 600px);
+    max-width: calc(100vw - 20px);
+    min-height: 30vh;
+    max-height: calc(100vh - 20px);
+    padding: 20px;
     display: none;
     justify-content: center;
     align-items: center;
-    font-size: 3.5em;
+    text-align: center;
+    font-size: clamp(1.75rem, 6vw, 3.5rem);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+    overflow: auto;
     font-weight: bold;
     color: rgb(0, 255, 162);
+    background-color: hsla(0, 0%, 0%, 0.75);
+    border-radius: 25px;
     text-shadow: 4px 4px 5px black;
 }
+#score{
+    font-size: 1.5em;
+    font-weight: bold;
+    padding-left: 25px;
+    padding-right: 25px;
+    display: flex;
+    justify-content: space-between;
+}
+#score p{
+    margin: 0px;
+}
 .tiles{
+    box-sizing: border-box;
     background-color: hsla(0, 0%, 30%, 0.7);
     box-shadow: 3px 3px 5px black;
     border-radius: 5px;
-    width: 50px;
-    height: 50px;
-    text-align: center;
-    font-size: 3em;
+    width: 100%;
+    height: 100%;
     aspect-ratio: 1;
+    font-size: calc(var(--tile-size) * 0.6);
     font-weight: bold;
+    cursor: pointer;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+
 }
 .gameboard{
     display: grid;
     place-items: center;
 }
 #container{
+    --gap: 8px;
+    --tile-size: min(50px, calc((100vw - 40px - 9 * var(--gap)) / 10));
+
     display: grid;
-    grid-template-columns: repeat(10, 50px);
-    grid-template-rows: repeat(10, 50px);
-    gap: 8px;
+    grid-template-columns: repeat(10, var(--tile-size));
+    grid-template-rows: repeat(10, var(--tile-size));
+    gap: var(--gap);
     width: max-content;
     margin: 20px;
 }
 /* Extra small devices (phones, 600px and down) */
 @media only screen and (max-width: 768px) {
-   h1{font-size: 2em;}
+    h1{ font-size: 2em; }
+    #container{
+        --gap: 4px;
+        margin: 10px;
+        --tile-size: min(50px, calc((100vw - 20px - 9 * var(--gap)) / 10));
+    }
 }

@@ -183,4 +183,5 @@ function reset(){
         element.textContent = "";
     });
     startComputer();
+    
 }
